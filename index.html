@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Perfect Match Tonight</title>
+    
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-45V9614R5E"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-45V9614R5E');
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.pinimg.com/736x/c3/f5/64/c3f5644f37df2c53890a7a28306621cf.jpg') center/cover no-repeat;
+            background-position: center 30%;
+            z-index: 1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.4) 100%);
+            z-index: 2;
+        }
+
+        .content {
+            position: relative;
+            z-index: 3;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.7);
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ff0844, #ffb199);
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(255, 8, 68, 0.8), 0 0 30px rgba(255, 177, 153, 0.6);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInUp 0.8s ease-out 0.6s both, glowPulse 1.5s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 20px 60px rgba(255, 8, 68, 1), 0 0 50px rgba(255, 177, 153, 0.9);
+            background: linear-gradient(135deg, #ff0844, #ff6b9d);
+        }
+
+        .cta-button:active {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .features {
+            margin-top: 40px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature::before {
+            content: "✓";
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .loading {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                box-shadow: 0 10px 40px rgba(255, 8, 68, 0.8), 0 0 30px rgba(255, 177, 153, 0.6);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(255, 8, 68, 1), 0 0 50px rgba(255, 177, 153, 1), 0 0 80px rgba(255, 8, 68, 0.5);
+            }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            .cta-button {
+                padding: 20px 40px;
+                font-size: 1.4rem;
+            }
+            .features {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="overlay"></div>
+    
+    <div class="content">
+        <div class="logo">💘</div>
+        <h1>Find Your Perfect Match Tonight</h1>
+        <p class="subtitle">Real connections. Real people. Real dates.</p>
+        
+        <button class="cta-button" id="enterBtn" onclick="enterSite()">
+            Start Your Journey
+        </button>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Finding your perfect matches...</p>
+        </div>
+
+        <div class="features">
+            <div class="feature">100% Real Profiles</div>
+            <div class="feature">Safe & Secure</div>
+            <div class="feature">Free to Start</div>
+        </div>
+    </div>
+
+    <script>
+        function enterSite() {
+            const button = document.getElementById('enterBtn');
+            const loading = document.getElementById('loading');
+            const features = document.querySelector('.features');
+            
+            // Track button click event in Google Analytics
+            gtag('event', 'button_click', {
+                'event_category': 'engagement',
+                'event_label': 'Start Your Journey Button',
+                'value': 1
+            });
+            
+            // Hide button and features
+            button.style.display = 'none';
+            features.style.display = 'none';
+            
+            // Show loading
+            loading.style.display = 'block';
+            
+            // Redirect after 0.4 seconds
+            setTimeout(() => {
+                // Track conversion before redirect
+                gtag('event', 'conversion', {
+                    'event_category': 'conversion',
+                    'event_label': 'Entering Main Site'
+                });
+                
+                // Replace with your actual destination URL
+                window.location.href = 'https://ktfp0bz.your-romance-place.com/vrx2d8x?s1=YOWISS_BEN01_ARD&cid=DIA_PAPANYA_TIGA';
+            }, 400);
+        }
+    </script>
+</body>
+</html>
